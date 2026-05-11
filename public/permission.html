@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setup Monitoring — NASO</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body class="auth-body">
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="auth-wrapper">
+    <a class="auth-logo" href="index.html">
+      <span class="brand-icon">◎</span>
+      <span class="brand-name">NASO</span>
+    </a>
+
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h1>Enable Monitoring</h1>
+        <p>Choose one method to start mouth and sleep monitoring.</p>
+      </div>
+
+      <div id="permissionMessage" class="auth-message hidden"></div>
+
+      <div class="auth-form">
+        <div class="form-group">
+          <button id="cameraOption" class="btn-primary btn-full">Use Camera</button>
+        </div>
+        <div class="form-group">
+          <button id="audioOption" class="btn-outline btn-full">Use Microphone</button>
+        </div>
+        <div class="form-group">
+          <button id="skipOption" class="btn-ghost btn-full">Skip for now</button>
+        </div>
+      </div>
+
+      <p class="auth-switch">After permission, you will continue to your dashboard.</p>
+    </div>
+  </div>
+
+  <script src="js/permission.js"></script>
+</body>
+</html>

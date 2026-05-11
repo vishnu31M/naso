@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NASO — Intelligent Breath Monitoring</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">◎</span>
+      <span class="brand-name">NASO</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#insights">Insights</a></li>
+      <li><a href="login.html" class="btn-outline">Sign In</a></li>
+      <li><a href="signup.html" class="btn-primary">Get Started</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge-pill">
+        <span class="pulse-dot"></span>
+        Live Monitoring Active
+      </div>
+      <h1 class="hero-title">
+        Breathe Right.<br/>
+        <span class="gradient-text">Live Better.</span>
+      </h1>
+      <p class="hero-sub">
+        NASO is the world's first AI-powered continuous mouth breathing monitor.
+        Real-time signal processing. Medical-level insights. All from your phone.
+      </p>
+      <div class="hero-cta">
+        <a href="signup.html" class="btn-primary btn-lg">Start Free Monitoring</a>
+        <a href="#how-it-works" class="btn-ghost btn-lg">See How It Works →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">24</span><span>/7</span>
+          <span class="stat-label">Continuous Coverage</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="240">0</span><span>ms</span>
+          <span class="stat-label">Response Time</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat stat-live-users">
+          <span class="stat-num" data-target="1340" data-live-users>0</span><span>+</span>
+          <span class="stat-label">Live Users</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="screen-header">
+            <span class="screen-time">09:41</span>
+            <span class="screen-status">● LIVE</span>
+          </div>
+          <div class="breath-monitor">
+            <div class="breath-label">Breathing Pattern</div>
+            <div class="waveform-container">
+              <svg class="waveform" viewBox="0 0 300 80" preserveAspectRatio="none">
+                <polyline id="waveformLine" points="" fill="none" stroke="url(#waveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.3"/>
+                    <stop offset="50%" stop-color="#00E5FF"/>
+                    <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.3"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="breath-status good">
+              <span class="status-dot"></span>
+              Nasal Breathing Detected
+            </div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon">🫁</div>
+              <div class="metric-val">14</div>
+              <div class="metric-label">BPM</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">📊</div>
+              <div class="metric-val">92%</div>
+              <div class="metric-label">Nasal Score</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">⏱️</div>
+              <div class="metric-val">4.2h</div>
+              <div class="metric-label">Monitored</div>
+            </div>
+          </div>
+          <div class="ai-insight">
+            <span class="ai-badge">AI</span>
+            <span class="insight-text">Breathing is optimal. Keep it up!</span>
+          </div>
+        </div>
+      </div>
+      <div class="floating-card card-left">
+        <div class="fc-icon">⚠️</div>
+        <div class="fc-info">
+          <div class="fc-title">Alert Sent</div>
+          <div class="fc-sub">Mouth breathing detected at 2:14 AM</div>
+        </div>
+      </div>
+      <div class="floating-card card-right">
+        <div class="fc-icon">🏆</div>
+        <div class="fc-info">
+          <div class="fc-title">Daily Goal Met!</div>
+          <div class="fc-sub">95% nasal breathing today</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <span class="section-tag">Core Features</span>
+      <h2>Intelligence Built Into Every Breath</h2>
+      <p>NASO combines cutting-edge signal processing with AI analytics to give you insights no other app can.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card card-accent">
+        <div class="feature-icon-wrap">
+          <div class="feature-icon">⚡</div>
+        </div>
+        <h3>Real-Time Signal Processing</h3>
+        <p>Advanced DSP algorithms analyze microphone and sensor data at 240ms intervals. Detect mouth breathing the instant it happens.</p>
+        <div class="feature-tag">240ms latency</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <div class="feature-icon">🧠</div>
+        </div>
+        <h3>AI Behavioral Analysis</h3>
+        <p>Machine learning models learn your unique breathing pattern over time, predicting episodes before they happen.</p>
+        <div class="feature-tag">Predictive AI</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <div class="feature-icon">📈</div>
+        </div>
+        <h3>Health Analytics Dashboard</h3>
+        <p>Comprehensive daily, weekly, and monthly reports with medical-grade breathing quality scores and trend analysis.</p>
+        <div class="feature-tag">Medical-grade data</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <div class="feature-icon">🔔</div>
+        </div>
+        <h3>Smart Alerts & Corrections</h3>
+        <p>Gentle vibration or audio cues correct mouth breathing habits in real-time without disturbing your sleep or focus.</p>
+        <div class="feature-tag">Gentle correction</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <div class="feature-icon">💤</div>
+        </div>
+        <h3>Sleep Breathing Monitor</h3>
+        <p>Track and score your night-time breathing patterns. Identify sleep apnea risks and improve sleep quality.</p>
+        <div class="feature-tag">Sleep insights</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon-wrap">
+          <div class="feature-icon">🩺</div>
+        </div>
+        <h3>Doctor-Ready Reports</h3>
+        <p>Export professional PDF reports you can share directly with your ENT, orthodontist, or sleep specialist.</p>
+        <div class="feature-tag">Export ready</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-header">
+      <span class="section-tag">Process</span>
+      <h2>From Signal to Insight in Seconds</h2>
+    </div>
+    <div class="steps-container">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-icon">📡</div>
+          <h3>Signal Capture</h3>
+          <p>Your phone's microphone and motion sensors continuously capture breathing-related acoustic and movement signals.</p>
+        </div>
+      </div>
+      <div class="step-connector"><div class="connector-line"></div></div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-icon">⚙️</div>
+          <h3>Intelligent Processing</h3>
+          <p>NASO's DSP engine applies bandpass filters, FFT analysis, and pattern recognition to isolate breathing signatures.</p>
+        </div>
+      </div>
+      <div class="step-connector"><div class="connector-line"></div></div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-icon">🤖</div>
+          <h3>AI Classification</h3>
+          <p>AI classification maps your breathing pattern to actionable feedback, helping you improve habits with real-time guidance.</p>
+        </div>
+      </div>
+      <div class="step-connector"><div class="connector-line"></div></div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-icon">💡</div>
+          <h3>Actionable Insights</h3>
+          <p>Receive personalized recommendations, alerts, and progress reports that help you build better breathing habits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS PREVIEW -->
+  <section class="insights" id="insights">
+    <div class="insights-inner">
+      <div class="insights-text">
+        <span class="section-tag">Why It Matters</span>
+        <h2>Mouth Breathing is a Silent Health Risk</h2>
+        <p>Chronic mouth breathing is linked to sleep disorders, dental problems, anxiety, cognitive decline, and poor athletic performance. NASO helps you identify, understand, and fix it — before it becomes a serious issue.</p>
+        <ul class="insights-list">
+          <li><span class="check">✓</span> Reduces snoring and sleep apnea risk</li>
+          <li><span class="check">✓</span> Improves oxygen exchange efficiency</li>
+          <li><span class="check">✓</span> Better focus and cognitive performance</li>
+          <li><span class="check">✓</span> Supports dental and facial development</li>
+          <li><span class="check">✓</span> Enhanced sports and endurance performance</li>
+        </ul>
+        <a href="signup.html" class="btn-primary">Start Monitoring Free</a>
+      </div>
+      <div class="insights-chart">
+        <div class="chart-card">
+          <div class="chart-title">Weekly Nasal Breathing Score</div>
+          <div class="bar-chart">
+            <div class="bar-group"><div class="bar" style="--h:65%"><span>Mon</span></div></div>
+            <div class="bar-group"><div class="bar" style="--h:72%"><span>Tue</span></div></div>
+            <div class="bar-group"><div class="bar" style="--h:58%"><span>Wed</span></div></div>
+            <div class="bar-group"><div class="bar" style="--h:80%"><span>Thu</span></div></div>
+            <div class="bar-group"><div class="bar" style="--h:88%"><span>Fri</span></div></div>
+            <div class="bar-group"><div class="bar" style="--h:91%"><span>Sat</span></div></div>
+            <div class="bar-group"><div class="bar active" style="--h:95%"><span>Sun</span></div></div>
+          </div>
+          <div class="chart-footer">
+            <span class="chart-trend">↑ 30% improvement this week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="section-header">
+      <span class="section-tag">About NASO</span>
+      <h2>Why NASO was created</h2>
+      <p>NASO was built to help people understand and improve mouth breathing habits with a simple mobile-first experience. It exists so users can protect sleep quality, dental health, and daytime performance without invasive gear.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Our purpose</h3>
+        <p>We created NASO because hidden breathing issues affect millions. Our mission is to make breathing health easy to monitor, easy to improve, and always private.</p>
+      </div>
+      <div class="about-card">
+        <h3>What we do</h3>
+        <p>NASO listens to your breathing, detects oral airflow trends, and gives you signals to change behavior before small issues become serious.</p>
+      </div>
+      <div class="about-card">
+        <h3>Why it matters</h3>
+        <p>Better breathing supports better sleep, better focus, and better long-term health. NASO was created to bring that visibility to every user.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="research-section" id="research">
+    <div class="section-header">
+      <span class="section-tag">Research</span>
+      <h2>Research-backed breathing monitoring</h2>
+      <p>Our design reflects acoustic physiology, behavioral science, and responsible mobile sensing. NASO combines signal processing, machine learning, and clinical best practices to produce useful, actionable breathing feedback.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Data-informed design</h3>
+        <p>We leverage patterns from real-world breathing sessions to tune alerts, preserve privacy, and reduce false triggers during sleep and daytime use.</p>
+      </div>
+      <div class="about-card">
+        <h3>Clinical collaboration</h3>
+        <p>NASO is meant to support conversations with healthcare providers by making breathing trends easy to share, not to replace medical diagnosis.</p>
+      </div>
+      <div class="about-card">
+        <h3>Partner with us</h3>
+        <p>For research inquiries, collaborations, or studies, we welcome conversation and data-driven partnership opportunities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <span class="section-tag">Contact</span>
+      <h2>Get in touch</h2>
+      <p>Have questions, feedback, or research requests? Reach out to us directly and we’ll respond as quickly as possible.</p>
+    </div>
+    <div class="contact-panel">
+      <h3>Email</h3>
+      <p>vishnuprasadm2005@gmail.com</p>
+      <p>Use this address for product feedback, research collaboration, or business inquiries.</p>
+    </div>
+  </section>
+
+  <section class="legal-section" id="privacy-policy">
+    <div class="section-header">
+      <span class="section-tag">Legal</span>
+      <h2>Privacy, terms, and HIPAA compliance</h2>
+      <p>NASO is built to respect your data and give you clear control over how it is used and shared.</p>
+    </div>
+    <div class="legal-grid">
+      <article class="legal-card" id="privacy-policy-card">
+        <h3>Privacy Policy</h3>
+        <p>We collect only the breathing data necessary for monitoring and analysis. Your data is encrypted in transit and at rest, and it is never sold to third parties.</p>
+        <p>Users maintain control over what is stored and can delete personal data at any time.</p>
+      </article>
+      <article class="legal-card" id="terms-of-service">
+        <h3>Terms of Service</h3>
+        <p>Use NASO responsibly and within the scope of your local laws. The service is provided as-is, and you agree not to use it as a substitute for professional medical advice.</p>
+        <p>We limit liability for service interruptions and encourage users to consult a healthcare professional for diagnosis and treatment.</p>
+      </article>
+      <article class="legal-card" id="hipaa-compliance">
+        <h3>HIPAA Compliance</h3>
+        <p>NASO is designed with HIPAA principles in mind: access controls, audit logging, encryption, and minimal data exposure.</p>
+        <p>We handle breathing data as sensitive health information and strive to protect confidentiality, integrity, and availability.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">◎</span>
+        <span class="brand-name">NASO</span>
+        <p>Intelligent breath monitoring for a healthier life.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#insights">Health Insights</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#privacy-policy">Privacy Policy</a>
+          <a href="#terms-of-service">Terms of Service</a>
+          <a href="#hipaa-compliance">HIPAA Compliance</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-notice">
+      <p>Privacy Policy, Terms of Service, and HIPAA Compliance are core to NASO. We protect your breathing data with strong security and medical-grade safeguards.</p>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NASO Health Technologies. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
