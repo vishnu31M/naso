@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — NASO</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">◎</span>
+      <span class="brand-name">NASO</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-item active">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#live-monitor" class="nav-item">
+        <span class="nav-icon">🫁</span>
+        <span>Live Monitor</span>
+      </a>
+      <a href="#analytics" class="nav-item">
+        <span class="nav-icon">📈</span>
+        <span>Analytics</span>
+      </a>
+      <a href="#sleep-reports" class="nav-item">
+        <span class="nav-icon">💤</span>
+        <span>Sleep Reports</span>
+      </a>
+      <a href="#settings" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="userAvatar">U</div>
+      <div class="user-info">
+        <div class="user-name" id="userName">User</div>
+        <div class="user-email" id="userEmail">user@email.com</div>
+      </div>
+      <a href="index.html" class="logout-btn" id="logoutBtn">⏻</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main" id="dashboard">
+    <div class="dash-header">
+      <div>
+        <h1>Good morning, <span id="greetName">User</span> 👋</h1>
+        <p class="dash-date" id="dashDate">Loading date...</p>
+      </div>
+      <div class="header-live">
+        <div class="live-indicator">
+          <span class="pulse-dot"></span>
+          Monitoring Active
+        </div>
+      </div>
+    </div>
+
+    <!-- SCORE CARDS -->
+    <div class="score-cards">
+      <div class="score-card accent">
+        <div class="score-label">Nasal Score Today</div>
+        <div class="score-num"><span id="nasalScore">92</span><span>%</span></div>
+        <div class="score-trend up" id="nasalTrend">↑ +8% vs yesterday</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Breath Rate</div>
+        <div class="score-num"><span id="breathRate">14</span><span>bpm</span></div>
+        <div class="score-trend neutral" id="breathRange">Normal range</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Monitored Today</div>
+        <div class="score-num"><span id="monitoredTime">4.2</span><span>hrs</span></div>
+        <div class="score-trend up" id="monitoredTrend">↑ On track</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Alerts Today</div>
+        <div class="score-num"><span id="alertsCount">3</span><span></span></div>
+        <div class="score-trend down" id="alertsTrend">↓ 5 less than avg</div>
+      </div>
+    </div>
+
+    <!-- LIVE WAVEFORM + AI INSIGHT -->
+    <div class="dash-mid">
+      <div class="live-card">
+        <div class="live-card-header">
+          <h3>Live Breath Signal</h3>
+          <span class="live-badge">● LIVE</span>
+        </div>
+        <div class="waveform-big">
+          <svg class="waveform" id="dashWaveform" viewBox="0 0 600 100" preserveAspectRatio="none">
+            <polyline id="dashWaveLine" points="" fill="none" stroke="url(#dashGrad)" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="dashGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.2"/>
+                <stop offset="50%" stop-color="#00E5FF"/>
+                <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.2"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="breath-status-bar">
+          <span class="status-dot green"></span>
+          <span id="liveStatus">Waiting for monitor to start</span>
+        </div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-card-header">
+          <span class="ai-badge-lg">🤖 AI Insight</span>
+        </div>
+        <div class="ai-message" id="aiMessage">
+          Your breathing pattern has improved significantly today. Night-time nasal breathing is at 88%, up from 72% last week. Keep practicing the 4-7-8 breathing exercise before bed.
+        </div>
+        <div class="ai-tips">
+          <h4>Today's Tips</h4>
+          <div class="tip-item"><span>🌙</span> Try nasal strips tonight for better sleep airflow</div>
+          <div class="tip-item"><span>🧘</span> 5-min nasal breathing exercise at 6PM</div>
+          <div class="tip-item"><span>💧</span> Stay hydrated — dry throat causes mouth breathing</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMERA + SLEEP MONITOR -->
+    <div class="monitor-section" id="live-monitor">
+      <div class="monitor-card">
+        <div class="monitor-card-header">
+          <h3>Camera + Mouth Monitor</h3>
+          <div class="monitor-switches">
+            <button class="device-toggle active" data-device="laptop">Laptop Camera</button>
+            <button class="device-toggle" data-device="phone">Phone Camera</button>
+          </div>
+        </div>
+        <div class="monitor-video-wrap">
+          <video id="monitorVideo" autoplay muted playsinline></video>
+          <div class="monitor-overlay" id="videoHint">Camera preview is ready. Click start to begin.</div>
+        </div>
+        <div class="monitor-controls">
+          <button id="startCameraBtn" class="btn-primary btn-full">Start Camera Monitor</button>
+          <button id="enableSleepBtn" class="btn-outline btn-full">Enable Sleep Audio</button>
+        </div>
+        <div class="monitor-status">
+          <div><strong>Camera:</strong> <span id="cameraStatus">Stopped</span></div>
+          <div><strong>Detection:</strong> <span id="mouthStatus">Waiting</span></div>
+          <div><strong>Sleep mode:</strong> <span id="sleepStatus">Off</span></div>
+        </div>
+        <div class="monitor-alert" id="monitorAlert">No alerts yet. Keep your camera and microphone enabled to start monitoring.</div>
+      </div>
+      <div class="sleep-card">
+        <div class="sleep-card-header">
+          <h3>Night Sleep Mode</h3>
+        </div>
+        <p class="sleep-copy">Activate audio monitoring before sleep. If your mouth remains open for more than 20 seconds while in sleep mode, NASO will buzz and push an alert to help you correct your breathing.</p>
+        <div class="sleep-options">
+          <label><input type="checkbox" id="sleepAudioToggle" /> Enable Audio Monitoring</label>
+          <label><input type="checkbox" id="autoSleepToggle" /> Auto Trigger Sleep Alerts</label>
+        </div>
+        <div class="sleep-note" id="sleepNote">Tip: Keep the camera and microphone enabled on your phone or laptop.</div>
+      </div>
+    </div>
+
+    <section class="analytics-section" id="analytics">
+      <div class="section-header small">
+        <span class="section-tag">Analytics</span>
+        <h2>Real-time breathing analytics</h2>
+        <p>Live breathing metrics, sleep event history, and mouth-breathing timestamps are updated continuously as monitoring runs.</p>
+      </div>
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h3>Realtime Summary</h3>
+          <div class="analytics-item"><strong>Last updated:</strong> <span id="analyticsLastUpdated">Just now</span></div>
+          <div class="analytics-item"><strong>Recent mouth-open events:</strong> <span id="analyticsMouthEvents">3</span></div>
+          <div class="analytics-item"><strong>Estimated nasal breathing:</strong> <span id="analyticsNasalPercent">92%</span></div>
+          <div class="analytics-item"><strong>Live signal quality:</strong> <span id="analyticsStatus">Stable</span></div>
+        </div>
+        <div class="analytics-card">
+          <h3>Recent detection timeline</h3>
+          <div class="timeline-list" id="analyticsTimeline">
+            <div class="timeline-item">Loading live events...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sleep-section" id="sleep-reports">
+      <div class="section-header small">
+        <span class="section-tag">Sleep Reports</span>
+        <h2>Night-time monitoring summary</h2>
+        <p>Review your latest sleep session, mouth-breathing intervals, and alert timestamps.</p>
+      </div>
+      <div class="sleep-grid">
+        <div class="sleep-report-card">
+          <h3>Latest sleep session</h3>
+          <div class="sleep-stat"><strong>Sleep duration:</strong> <span id="sleepDuration">7h 12m</span></div>
+          <div class="sleep-stat"><strong>Open mouth events:</strong> <span id="sleepOpenEvents">4</span></div>
+          <div class="sleep-stat"><strong>Last open mouth time:</strong> <span id="sleepLastOpen">02:14 AM</span></div>
+          <div class="sleep-stat"><strong>Sleep quality:</strong> <span id="sleepQuality">Fair</span></div>
+        </div>
+        <div class="sleep-report-card">
+          <h3>Event history</h3>
+          <div class="sleep-timeline" id="sleepTimeline">
+            <div class="sleep-event">02:14 AM — Mouth opening, 12 min</div>
+            <div class="sleep-event">00:38 AM — Mouth opening, 4 min</div>
+            <div class="sleep-event">11:20 PM — Nasal breathing restored</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section" id="settings">
+      <div class="section-header small">
+        <span class="section-tag">Settings</span>
+        <h2>Monitoring configuration</h2>
+        <p>Switch between live video and audio monitoring, adjust alert sensitivity, and control notification behavior.</p>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-card">
+          <h3>Monitor mode</h3>
+          <label><input type="radio" name="monitorMode" value="video" checked /> Video + Camera</label>
+          <label><input type="radio" name="monitorMode" value="audio" /> Audio-only</label>
+          <label><input type="radio" name="monitorMode" value="hybrid" /> Hybrid audio + video</label>
+        </div>
+        <div class="settings-card">
+          <h3>Alert options</h3>
+          <label><input type="checkbox" id="notifyToggle" checked /> Browser notifications</label>
+          <label><input type="checkbox" id="soundToggle" checked /> Sound alerts</label>
+          <label><input type="checkbox" id="autoNightToggle" /> Auto night mode</label>
+          <div class="slider-control">
+            <label for="sensitivityRange">Mouth-open sensitivity</label>
+            <input type="range" id="sensitivityRange" min="10" max="60" value="20" />
+            <span id="sensitivityValue">20s</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEKLY CHART -->
+    <div class="chart-section">
+      <div class="chart-card-dash">
+        <div class="chart-card-header">
+          <h3>Weekly Nasal Score</h3>
+          <div class="chart-legend">
+            <span class="legend-dot cyan"></span>Nasal
+            <span class="legend-dot brown"></span>Mouth
+          </div>
+        </div>
+        <div class="bar-chart-dash">
+          <div class="bar-wrap"><div class="bar-pair"><div class="bar-dash nasal"></div><div class="bar-dash mouth"></div></div><span class="bar-label">Mon</span></div>
+          <div class="bar-wrap"><div class="bar-pair"><div class="bar-dash nasal"></div><div class="bar-dash mouth"></div></div><span class="bar-label">Tue</span></div>
+          <div class="bar-wrap"><div class="bar-pair"><div class="bar-dash nasal"></div><div class="bar-dash mouth"></div></div><span class="bar-label">Wed</span></div>
+          <div class="bar-wrap"><div class="bar-pair"><div class="bar-dash nasal"></div><div class="bar-dash mouth"></div></div><span class="bar-label">Thu</span></div>
+          <div class="bar-wrap"><div class="bar-pair"><div class="bar-dash nasal"></div><div class="bar-dash mouth"></div></div><span class="bar-label">Fri</span></div>
+          <div class="bar-wrap"><div class="bar-pair"><div class="bar-dash nasal"></div><div class="bar-dash mouth"></div></div><span class="bar-label">Sat</span></div>
+          <div class="bar-wrap"><div class="bar-pair"><div class="bar-dash nasal active"></div><div class="bar-dash mouth"></div></div><span class="bar-label">Today</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="global-warning-overlay hidden" id="globalWarningOverlay">
+    <div class="warning-inner">
+      <div class="warning-icon">⚠️</div>
+      <h3>Your mouth is open</h3>
+      <p>Please close your mouth to keep your breathing monitoring accurate.</p>
+      <button id="closeWarningBtn" class="btn-outline">Dismiss</button>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
